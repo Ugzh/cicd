@@ -114,8 +114,8 @@ docker service ls
 
 ```bash
 # Rebuild les images
-docker build -t chat-backend:latest ../backend
-docker build -t chat-frontend:latest ../frontend
+docker build -t backend/chat-backend:latest ./backend
+docker build -t frontend/chat-frontend:latest ./frontend
 
 # Mettre à jour les services
 docker service update --image chat-backend:latest chat_backend
