@@ -1,8 +1,9 @@
-version: '3.8'
+version: "3.8"
 
 services:
   postgres:
     image: postgres:16-alpine
+    env_file: .env
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -21,15 +22,18 @@ services:
 
   backend:
     image: chat-backend:latest
-    environment:
-      DATABASE_URL: ${DATABASE_URL}
-      CORS_ORIGINS: ${CORS_ORIGINS}
+    env_file: .env
+    # environment:
+    #   DATABASE_URL: ${DATABASE_URL}
+    #   CORS_ORIGINS: ${CORS_ORIGINS}
+    volumes:
+      - .env:/app
     depends_on:
       - postgres
     networks:
       - chat_network
     deploy:
-      replicas: 2
+      replicas: 1
       update_config:
         parallelism: 1
         delay: 10s
@@ -37,7 +41,7 @@ services:
         condition: on-failure
       resources:
         limits:
-          cpus: '0.5'
+          cpus: "0.5"
           memory: 512M
 
   frontend:
@@ -49,7 +53,7 @@ services:
     networks:
       - chat_network
     deploy:
-      replicas: 2
+      replicas: 1
       update_config:
         parallelism: 1
         delay: 10s
@@ -57,7 +61,7 @@ services:
         condition: on-failure
       resources:
         limits:
-          cpus: '0.25'
+          cpus: "0.25"
           memory: 256M
 
 networks:
